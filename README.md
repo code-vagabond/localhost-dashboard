@@ -111,6 +111,7 @@ localhost-dashboard/
 ├── notes.js               # Daily notes: per-day storage, day picker, autosave + cross-tab sync
 ├── settings.html / .js    # Port-list settings page
 ├── recent.js              # Recent AI sessions list (cached, refreshed on tab focus)
+├── tabs.js                # Agent sessions / Recent tabs switcher and the recent tabs list
 ├── background.js          # Service worker: routes kill + sessions requests to the native host
 ├── native/
 │   ├── kill_port.js       # Native messaging host — kill ports, sessions, link titles, note files
