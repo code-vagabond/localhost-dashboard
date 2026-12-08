@@ -303,6 +303,29 @@
     .sessions-empty[hidden] { display: none; }
     .sessions-empty code { border: 0; padding: 1px 5px; }
 
+    /* Agent sessions / Recent tabs switcher */
+    .view-tabs { display: flex; gap: 16px; }
+    .view-tabs button {
+      padding: 4px 0; background: transparent; border: 0; border-bottom: 2px solid transparent;
+      border-radius: 0; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap;
+    }
+    .view-tabs button:hover { background: transparent; color: var(--text); }
+    .view-tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+    .sessions-head .view-tabs ~ .status { margin-left: auto; }
+    .sessions-head [hidden] { display: none; }
+    #tabs-list .session { grid-template-columns: 16px minmax(0, 1fr) auto; gap: 12px; }
+    #tabs-list li { display: flex; align-items: center; border-radius: var(--radius-sm); }
+    #tabs-list li:hover { background: var(--hover); }
+    #tabs-list .session { flex: 1; min-width: 0; }
+    #tabs-list .session:hover { background: transparent; }
+    .tab-close { flex: none; padding: 6px; margin-right: 4px; background: transparent; border: 0; color: var(--faint); }
+    .tab-close:hover { color: var(--bad); background: var(--bad-soft); }
+    .favicon { justify-self: start; width: 16px; height: 16px; border-radius: 3px; }
+    span.favicon {
+      display: inline-grid; place-items: center; background: var(--surface-3);
+      font-size: 10px; font-weight: 600; color: var(--muted);
+    }
+
     /* ---------- main area: two independent columns ----------
        .work = recent AI sessions above dev servers; .side = trams, outside, health.
        Nothing is sized across columns: each one is just as tall as its own content. */
@@ -972,19 +995,25 @@
     <main class="ports">
       <div class="top-row">
       <div class="work">
-      <section class="sessions" aria-labelledby="sessions-title">
+      <section class="sessions" aria-label="Recent activity">
         <div class="sessions-head">
-          <div>
-            <div class="eyebrow">Claude · Codex · Cursor</div>
-            <h2 id="sessions-title" class="visually-hidden">Recent sessions</h2>
+          <div class="view-tabs" role="tablist" aria-label="Recent activity">
+            <button type="button" role="tab" id="view-agents" aria-controls="panel-agents" data-view="agents" aria-selected="true">Agent sessions</button>
+            <button type="button" role="tab" id="view-tabs" aria-controls="panel-tabs" data-view="tabs" aria-selected="false" tabindex="-1">Recent tabs</button>
           </div>
           <span class="status" id="sessions-status"></span>
           <button id="sessions-refresh" class="icon-btn" title="Refresh sessions" aria-label="Refresh sessions">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
           </button>
         </div>
-        <ol id="sessions-list" class="sessions-list"></ol>
-        <div id="sessions-empty" class="sessions-empty" hidden></div>
+        <div id="panel-agents" role="tabpanel" aria-labelledby="view-agents">
+          <ol id="sessions-list" class="sessions-list"></ol>
+          <div id="sessions-empty" class="sessions-empty" hidden></div>
+        </div>
+        <div id="panel-tabs" role="tabpanel" aria-labelledby="view-tabs" hidden>
+          <ol id="tabs-list" class="sessions-list"></ol>
+          <div id="tabs-empty" class="sessions-empty" hidden>No other tabs open.</div>
+        </div>
       </section>
 
       <div class="toolbar">
@@ -1084,6 +1113,7 @@
   <script src="notes.js"></script>
   <script src="dashboard.js"></script>
   <script src="recent.js"></script>
+  <script src="tabs.js"></script>
   <script src="trams.js"></script>
   <script src="weather.js"></script>
   <script src="health.js"></script>
