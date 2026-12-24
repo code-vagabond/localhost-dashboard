@@ -3,6 +3,7 @@
 // Chrome/Edge launch this on demand. Two requests:
 //   { "port": <n> }        kill whatever listens on that TCP port -> { ok, killed:[pids] } | { ok:false, error }
 //   { "type": "sessions" } recent AI coding sessions (see sessions.js) -> { ok, sessions:[…], errors }
+//   { "type": "usage" }    Claude plan limits (see usage.js) -> { ok, at, limits:[…] }
 //   { "type": "focus", "app": "Ghostty" [, "path": dir] } bring an app to the front -> { ok } | { ok:false, error }
 //   { "type": "ports", "ports": [n…] } who listens on each port -> { ok, ports: { n: { pid, name, cwd, cmd } } }
 //
@@ -13,6 +14,7 @@ const { execSync, execFileSync } = require("child_process");
 const fs = require("fs");
 const { recentSessions } = require("./sessions");
 const { healthSummary } = require("./health");
+const { claudeUsage } = require("./usage");
 
 function send(msg) {
   const body = Buffer.from(JSON.stringify(msg), "utf8");
@@ -220,6 +222,11 @@ process.stdin.on("data", (chunk) => {
     } else if (req.type === "title") {
       pending++;
       pageTitle(req.url)
+        .then(send, (e) => send({ ok: false, error: String(e.message || e) }))
+        .finally(() => { if (--pending === 0 && ended) process.exit(0); });
+    } else if (req.type === "usage") {
+      pending++;
+      claudeUsage()
         .then(send, (e) => send({ ok: false, error: String(e.message || e) }))
         .finally(() => { if (--pending === 0 && ended) process.exit(0); });
     } else if (req.type === "health") {

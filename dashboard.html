@@ -610,6 +610,25 @@
       .health .sessions-head .icon-btn { margin-left: auto; }
     }
 
+    /* ---------- Claude plan usage (between recent activity and dev servers) ---------- */
+    .usage { margin-top: var(--seg-gap); }
+    .usage .sessions-head h2.eyebrow { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .08em; }
+    .usage-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+    .usage-row {
+      display: grid; grid-template-columns: var(--lead) minmax(0, 1fr) 40px 150px;
+      align-items: center; gap: 16px; padding: 4px 0; font-size: 13px;
+    }
+    .usage-row .k { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .usage-row .meter { height: 6px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+    .usage-row .meter i { display: block; height: 100%; background: var(--accent); }
+    .usage-row.high .meter i { background: var(--bad); }
+    .usage-row .v { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+    .usage-row .d { color: var(--faint); font-size: 12px; text-align: right; white-space: nowrap; }
+    @container (max-width: 520px) {
+      .usage-row { grid-template-columns: var(--lead) minmax(0, 1fr) 40px; }
+      .usage-row .d { display: none; }
+    }
+
     /* ---------- dev servers toolbar (under recent sessions, in the work column) ---------- */
     .toolbar {
       position: relative;
@@ -1016,6 +1035,18 @@
         </div>
       </section>
 
+      <section class="usage" aria-labelledby="usage-title">
+        <div class="sessions-head">
+          <h2 id="usage-title" class="eyebrow">Claude usage</h2>
+          <span class="status" id="usage-status"></span>
+          <button id="usage-refresh" class="icon-btn" title="Refresh usage" aria-label="Refresh usage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          </button>
+        </div>
+        <ul id="usage-list" class="usage-list"></ul>
+        <div id="usage-empty" class="sessions-empty" hidden></div>
+      </section>
+
       <div class="toolbar">
         <div class="toolbar-title">
           <div class="eyebrow">Dev servers</div>
@@ -1114,6 +1145,7 @@
   <script src="dashboard.js"></script>
   <script src="recent.js"></script>
   <script src="tabs.js"></script>
+  <script src="usage.js"></script>
   <script src="trams.js"></script>
   <script src="weather.js"></script>
   <script src="health.js"></script>
