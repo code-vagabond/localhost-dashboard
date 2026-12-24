@@ -85,6 +85,9 @@
       try {
         await chrome.tabs.update(tab.id, { active: true });
         await chrome.windows.update(tab.windowId, { focused: true });
+        // This dashboard is the empty new tab: once we've switched away, close it.
+        const me = await chrome.tabs.getCurrent();
+        if (me && me.id !== tab.id) await chrome.tabs.remove(me.id);
       } catch {
         refresh(); // the tab was closed in the meantime
       }
